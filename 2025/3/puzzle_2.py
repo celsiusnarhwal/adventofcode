@@ -17,7 +17,7 @@ for bank in banks:
             powered_batteries.append(anchor)
         else:
             anchor = max(batteries[:i])
-            batteries = batteries[batteries.index(anchor) + 1 :]
+            batteries = batteries[batteries.index(anchor) + 1:]
             powered_batteries.append(anchor)
 
     joltages.append(int("".join(str(i) for i in powered_batteries)))
