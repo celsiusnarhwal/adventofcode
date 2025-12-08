@@ -5,9 +5,7 @@ import math
 from pathlib import Path
 
 
-def get_distance(
-    origin: list, destination: list
-) -> float:
+def get_distance(origin: list, destination: list) -> float:
     return math.sqrt(
         (destination[0] - origin[0]) ** 2
         + (destination[1] - origin[1]) ** 2
