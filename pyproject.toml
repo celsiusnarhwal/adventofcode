@@ -1,0 +1,14 @@
+[project]
+name = "adventofcode2025"
+version = "0.1.0"
+authors = [
+    { name = "celsius narhwal", email = "hello@celsiusnarhwal.dev" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "shapely>=2.1.2",
+]
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
