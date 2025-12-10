@@ -1,5 +1,5 @@
 [project]
-name = "adventofcode2025"
+name = "adventofcode"
 version = "0.1.0"
 authors = [
     { name = "celsius narhwal", email = "hello@celsiusnarhwal.dev" }
