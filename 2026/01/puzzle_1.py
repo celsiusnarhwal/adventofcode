@@ -1,3 +1,5 @@
+# https://adventofcode.com/2026/day/1
+
 import math
 from collections import Counter
 from pathlib import Path
