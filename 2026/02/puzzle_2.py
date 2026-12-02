@@ -24,7 +24,6 @@ def get_inter_waypoint_distance(origin: str, destination: str) -> int:
 current_waypoint = waypoints.first
 distance = 0
 
-
 while program:
     next_instruction, distance_to = max(
         [
