@@ -1,3 +1,5 @@
+# https://adventofcode.com/2026/day/2
+
 from pathlib import Path
 
 from llist import sllist
