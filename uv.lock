@@ -1,5 +1,5 @@
 version = 1
-revision = 2
+revision = 3
 requires-python = ">=3.13"
 
 [[package]]
@@ -7,6 +7,7 @@ name = "adventofcode"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "llist" },
     { name = "pydantic" },
     { name = "shapely" },
     { name = "z3-solver" },
@@ -14,6 +15,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "llist", specifier = ">=0.7.1" },
     { name = "pydantic", specifier = ">=2.12.5" },
     { name = "shapely", specifier = ">=2.1.2" },
     { name = "z3-solver", specifier = ">=4.15.4.0" },
@@ -27,6 +29,12 @@ sdist = { url = "https://files.pythonhosted.org/packages/ee/67/531ea369ba64dcff5
 wheels = [
     { url = "https://files.pythonhosted.org/packages/78/b6/6307fbef88d9b5ee7421e68d78a9f162e0da4900bc5f5793f6d3d0e34fb8/annotated_types-0.7.0-py3-none-any.whl", hash = "sha256:1f02e8b43a8fbbc3f3e0d4f0f4bfc8131bcb4eebe8849b8e5c773f3a1c582a53", size = 13643, upload-time = "2024-05-20T21:33:24.1Z" },
 ]
+
+[[package]]
+name = "llist"
+version = "0.7.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/fe/27/74fd16961c183bee40ba510d42b1b2c90f627713d26bdda09e8d7594ef37/llist-0.7.1.tar.gz", hash = "sha256:6f73a120136897a0bce61c202188f4f3891d9f70aa906d21fc1ee1cf43659eca", size = 42979, upload-time = "2021-04-26T23:37:00.588Z" }
 
 [[package]]
 name = "numpy"
