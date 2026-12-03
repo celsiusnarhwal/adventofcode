@@ -50,8 +50,7 @@ for row_index, row in enumerate(grid):
     for tree_pairs in itertools.combinations(trees, 2):
         for potential_square in get_potential_squares(*tree_pairs):
             if verify_potential_square(square=potential_square, grid=grid):
-                potential_square.sort()
-                potential_square = str(potential_square)
+                potential_square = str(sorted(potential_square))
                 verified_squares.add(potential_square)
 
 print(len(verified_squares))
