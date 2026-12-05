@@ -26,7 +26,7 @@ while True:
     for col in zip(*grid):
         sanitized = "".join(col).replace("?", "")
 
-        if sanitized and len(set(sanitized)) != 1:
+        if len(set(sanitized)) > 1:
             break
     else:
         total_instructions += length
