@@ -164,5 +164,5 @@ cython_debug/
 
 input.txt
 *.input.txt
-2024/
+solutions/2024/
 .vscode/
