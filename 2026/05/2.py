@@ -21,10 +21,7 @@ def press_button(btn: str, num: int) -> int:
     elif btn == "oct":
         new = int(oct(num)[2:])
     elif btn == "bksp":
-        if new := str(num)[:-1]:
-            new = int(new)
-        else:
-            new = 0
+        new = int(str(num)[:-1] or 0)
     else:
         new = int(str(num) + btn) if num else int(btn)
 
