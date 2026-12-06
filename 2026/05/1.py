@@ -6,26 +6,28 @@ input_file = Path(__file__).parent / "input.txt"
 buttons = input_file.read_text().split()
 
 
-def press_button(btn: str, num: int) -> int:
+def press_button(btn: str, num: int) -> int | None:
     btn = btn.strip("[]")
 
     if btn.startswith("*"):
         multiplier = int(btn.lstrip("*"))
-        return num * multiplier
+        new = num * multiplier
     elif btn.startswith("/"):
         divisor = int(btn.lstrip("/"))
-        return num // divisor
+        new = num // divisor
     elif "->" in btn:
-        return int(str(num).replace(*btn.split("->")))
+        new = int(str(num).replace(*btn.split("->")))
     elif btn == "oct":
-        return int(oct(num)[2:])
+        new = int(oct(num)[2:])
     elif btn == "bksp":
-        if result := str(num)[:-1]:
-            return int(result)
-
-        return 0
+        if new := str(num)[:-1]:
+            new = int(new)
+        else:
+            new = 0
     else:
-        return int(str(num) + btn) if num else int(btn)
+        new = int(str(num) + btn) if num else int(btn)
+
+    return new
 
 
 results = set()
