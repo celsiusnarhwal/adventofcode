@@ -10,11 +10,9 @@ def press_button(btn: str, num: int) -> int:
     btn = btn.strip("[]")
 
     if btn.startswith("*"):
-        multiplier = int(btn.lstrip("*"))
-        new = num * multiplier
+        new = num * int(btn.lstrip("*"))
     elif btn.startswith("/"):
-        divisor = int(btn.lstrip("/"))
-        new = num // divisor
+        new = num // int(btn.lstrip("/"))
     elif "->" in btn:
         new = int(str(num).replace(*btn.split("->")))
     elif btn == "oct":
