@@ -11,9 +11,8 @@ graph = nx.Graph()
 # Map all connections on a graph
 for line in input_file.read_text().splitlines():
     origin, destinations = line.split("-")
-    destinations = destinations.split(",")
 
-    for d in destinations:
+    for d in destinations.split(","):
         graph.add_edge(origin, d)
 
 # The node in the center is the only one equidistant from all corners. First, find

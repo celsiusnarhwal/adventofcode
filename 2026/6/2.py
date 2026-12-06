@@ -14,9 +14,8 @@ graph = nx.Graph()
 # Map all connections on a graph
 for line in input_file.read_text().splitlines():
     origin, destinations = line.split("-")
-    destinations = destinations.split(",")
 
-    for dest in destinations:
+    for dest in destinations.split(","):
         graph.add_edge(origin, dest)
 
 # Determine the dimensions of the grid using the length of the shortest corner-to-corner path
