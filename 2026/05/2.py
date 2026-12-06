@@ -9,7 +9,7 @@ input_file = Path(__file__).parent / "input.txt"
 buttons = input_file.read_text().split()
 
 
-def press_button(btn: str, num: int) -> int | None:
+def press_button(btn: str, num: int) -> int:
     btn = btn.strip("[]")
 
     if btn.startswith("*"):
