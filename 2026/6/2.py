@@ -40,8 +40,8 @@ known_targets = {"1": (47, 30), "2": (29, 59), "3": (56, 35)}
 # Solve the 2D affine transformation formula for the collective of known targets
 a, b, c, d, e, f, x, y = sp.symbols("a b c d e f x y")
 
-x_formula = a * x + b * y + c
-y_formula = d * x + e * y + f
+x_formula = (a * x) + (b * y) + c
+y_formula = (d * x) + (e * y) + f
 
 equations = []
 
