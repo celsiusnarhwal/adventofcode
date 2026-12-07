@@ -166,3 +166,4 @@ input.txt
 *.input.txt
 solutions/2024/
 .vscode/
+rt_config.py
