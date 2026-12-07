@@ -57,7 +57,10 @@ all_equations = []
 for eqs in equation_map.values():
     all_equations.extend(eqs)
 
+# Solve all equations
 solution = sp.solve(all_equations)
+
+# Get the value for X
 x0, x1 = get_matrix_symbol("X")
 
 print(solution[x0], solution[x1])
