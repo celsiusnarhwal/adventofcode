@@ -1,11 +1,12 @@
 # https://adventofcode.com/2026/day/7
 
+import itertools
 import re
 from pathlib import Path
 
-import matplotlib.pyplot as plt
-import numpy as np
 import sympy as sp
+from rich.progress import track
+from rich.status import Status
 
 input_file = Path(__file__).parent / "input.txt"
 
@@ -23,7 +24,7 @@ for line in input_file.read_text().splitlines():
 # Mapping of locations to SymPy equations
 equation_map = {}
 
-for location, instructions in manual.items():
+for location, instructions in track(manual.items(), "Generating equations..."):
     for instruction in instructions:
         dependents = re.findall(r"[A-Z]+", instruction)
         location_symbol = get_matrix_symbol(location)
@@ -52,15 +53,11 @@ for location, instructions in manual.items():
         equation_map.setdefault(location, []).append(eq)
 
 
-all_equations = []
-
-for eqs in equation_map.values():
-    all_equations.extend(eqs)
-
-# Solve all equations
-solution = sp.solve(all_equations)
+# Solve all equations (this takes a long time)
+with Status("Solving equations..."):
+    solution = sp.solve(itertools.chain.from_iterable(equation_map.values()))
 
 # Get the value for X
 x0, x1 = get_matrix_symbol("X")
 
-print(solution[x0], solution[x1])
+print((solution[x0], solution[x1]))
