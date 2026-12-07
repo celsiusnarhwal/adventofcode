@@ -15,7 +15,7 @@ for line in input_file.read_text().splitlines():
 known_locations = {}
 
 
-def backtrack_from(loc: str):
+def backtrack_from(loc: str) -> None:
     """
     Update ``coordinates`` with the coordinates of the given location and its dependencies.
     """
