@@ -55,6 +55,6 @@ affine_variables = sp.solve(equations)
 
 # Substitute the solved variables into the formula to get the answer
 light_id = "2026"
-substitutions = {**affine_variables, x: mapping[light_id][0], "y": mapping[light_id][1]}
+substitutions = {**affine_variables, x: mapping[light_id][0], y: mapping[light_id][1]}
 
 print((x_formula.subs(substitutions), y_formula.subs(substitutions)))
