@@ -30,7 +30,7 @@ side_length = (
     + 1
 )
 
-# Get the isomorphic mapping between the original graph and a 2D-grid graph with the same dimensions
+# Get the isomorphic mapping between the original graph and a 2D grid graph with the same dimensions
 mapping: dict = nx.vf2pp_isomorphism(graph, nx.grid_2d_graph(side_length, side_length))
 
 # Map the three nodes whose desired end states are known
