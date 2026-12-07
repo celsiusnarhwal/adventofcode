@@ -18,3 +18,8 @@ dependencies = [
 [build-system]
 requires = ["pdm-backend"]
 build-backend = "pdm.backend"
+
+[dependency-groups]
+dev = [
+    "rich-tracebacks>=2.0.0",
+]
