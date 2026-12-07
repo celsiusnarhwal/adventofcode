@@ -35,10 +35,10 @@ def backtrack_from(loc: str):
             dep = dependencies[0]
 
             relative_x, relative_y = [int(i) for i in re.findall(r"[+-]\d+", inst)]
-            dep_X, dep_y = known_locations[dep]
+            dep_x, dep_y = known_locations[dep]
 
             known_locations[loc] = (
-                dep_X + relative_x,
+                dep_x + relative_x,
                 dep_y + relative_y,
             )
 
