@@ -11,8 +11,8 @@ from rich.status import Status
 input_file = Path(__file__).parent / "input.txt"
 
 
-def get_matrix_symbol(location: str) -> sp.MatrixSymbol:
-    return sp.Matrix([*sp.symbols(f"{location}_0:2")])
+def get_matrix_symbol(loc: str) -> sp.MatrixSymbol:
+    return sp.Matrix([*sp.symbols(f"{loc}_0:2")])
 
 
 manual = {}
@@ -26,26 +26,26 @@ equation_map = {}
 
 for location, instructions in track(manual.items(), "Generating equations..."):
     for instruction in instructions:
-        dependents = re.findall(r"[A-Z]+", instruction)
+        dependencies = re.findall(r"[A-Z]+", instruction)
         location_symbol = get_matrix_symbol(location)
 
-        # For one dependent, location = (relative_x + relative_y) + dependent
-        if len(dependents) == 1:
-            dependent_symbol = get_matrix_symbol(dependents[0])
+        # For one dependency, location = (relative_x + relative_y) + dependency
+        if len(dependencies) == 1:
+            dep_symbol = get_matrix_symbol(dependencies[0])
             relative_x, relative_y = [
                 int(i) for i in re.findall(r"[+-]\d+", instruction)
             ]
             eq = sp.Eq(
-                location_symbol, sp.Matrix([relative_x, relative_y]) + dependent_symbol
+                location_symbol, sp.Matrix([relative_x, relative_y]) + dep_symbol
             )
 
-        # For two dependents, location = (dependent_a + dependent_b) / 2
-        elif len(dependents) == 2:
-            dependent_symbol_a = get_matrix_symbol(dependents[0])
-            dependent_symbol_b = get_matrix_symbol(dependents[1])
-            eq = sp.Eq(location_symbol, (dependent_symbol_a + dependent_symbol_b) / 2)
+        # For two dependencies, location = (dep_a + dep_b) / 2
+        elif len(dependencies) == 2:
+            dep_symbol_a = get_matrix_symbol(dependencies[0])
+            dep_symbol_b = get_matrix_symbol(dependencies[1])
+            eq = sp.Eq(location_symbol, (dep_symbol_a + dep_symbol_b) / 2)
 
-        # For zero dependents, location = (x, y)
+        # For zero dependencies, location = (x, y)
         else:
             x, y = [int(i) for i in re.findall(r"\d+", instruction)]
             eq = sp.Eq(location_symbol, sp.Matrix([x, y]))

@@ -15,55 +15,51 @@ for line in input_file.read_text().splitlines():
 known_locations = {}
 
 
-def backtrack_from(location: str):
+def backtrack_from(loc: str):
     """
-    Update ``coordinates`` with the the coordinates of the given location and its dependencies.
+    Update ``coordinates`` with the coordinates of the given location and its dependencies.
     """
-    for instruction in manual[location]:
+    for inst in manual[loc]:
         # Locations that must be known before this one
-        dependents = re.findall(r"[A-Z]+", instruction)
+        dependencies = re.findall(r"[A-Z]+", inst)
 
-        # Dependents whose coordinate are not yet known
-        unknown_dependents = [d for d in dependents if d not in known_locations]
+        # Dependencies whose coordinate are not yet known
+        unknown_dependencies = [d for d in dependencies if d not in known_locations]
 
-        # Recursively call ``backtrack_from()`` on all unknown dependents
-        for d in unknown_dependents:
-            known_locations[location] = backtrack_from(d)
+        # Recursively call ``backtrack_from()`` on all unknown dependencies
+        for d in unknown_dependencies:
+            backtrack_from(d)
 
-        # One dependent indicates a "from" instruction (e.g., "B is +17,-161 from A")
-        if len(dependents) == 1:
-            dependent = dependents[0]
+        # One dependency indicates a "from" instruction (e.g., "B is +17,-161 from A")
+        if len(dependencies) == 1:
+            dep = dependencies[0]
 
-            relative_x, relative_y = [
-                int(i) for i in re.findall(r"[+-]\d+", instruction)
-            ]
-            dependent_x, dependent_y = known_locations[dependent]
+            relative_x, relative_y = [int(i) for i in re.findall(r"[+-]\d+", inst)]
+            dep_X, dep_y = known_locations[dep]
 
-            known_locations[location] = (
-                dependent_x + relative_x,
-                dependent_y + relative_y,
+            known_locations[loc] = (
+                dep_X + relative_x,
+                dep_y + relative_y,
             )
 
-        # Two dependents indicates a "between" instruction (e.g., "D is between E and B")
-        elif len(dependents) == 2:
-            first_dependent_x, first_dependent_y = known_locations[dependents[0]]
-            second_dependent_x, second_dependent_y = known_locations[dependents[1]]
+        # Two dependencies indicates a "between" instruction (e.g., "D is between E and B")
+        elif len(dependencies) == 2:
+            first_dep_x, first_dep_y = known_locations[dependencies[0]]
+            second_dep_x, second_dep_y = known_locations[dependencies[1]]
 
-            min_x = min(first_dependent_x, second_dependent_x)
-            max_x = max(first_dependent_x, second_dependent_x)
-            min_y = min(first_dependent_y, second_dependent_y)
-            max_y = max(first_dependent_y, second_dependent_y)
+            min_x = min(first_dep_x, second_dep_x)
+            max_x = max(first_dep_x, second_dep_x)
+            min_y = min(first_dep_y, second_dep_y)
+            max_y = max(first_dep_y, second_dep_y)
 
             location_x = min_x + ((max_x - min_x) // 2)
             location_y = min_y + ((max_y - min_y) // 2)
 
-            known_locations[location] = (location_x, location_y)
+            known_locations[loc] = (location_x, location_y)
 
-        # No dependents indicates predefined coordinates (e.g., "A is at 10606,13707")
+        # No dependencies indicates predefined coordinates (e.g., "A is at 10606,13707")
         else:
-            known_locations[location] = tuple(
-                int(i) for i in re.findall(r"\d+", instruction)
-            )
+            known_locations[loc] = tuple(int(i) for i in re.findall(r"\d+", inst))
 
 
 backtrack_from("SHOVEL")
