@@ -20,10 +20,10 @@ seed = bytearray(ord(i) for i in info["seed"])
 n = 1
 
 # Extend the seed until it can accommodate the password
-with Status("This is going to take a while..."):
+with Status("This is going to take a while...") as status:
     while len(seed) < password_end + 1:
         seed.extend(seed[n - 1 : n - 1 + n][::-1])
         n += 1
-        print(f"{password_end - len(seed)} characters to go...")
+        status.update(f"{password_end - len(seed)} characters to go...")
 
 print(seed[info["password_start"] - 1 : password_end])
