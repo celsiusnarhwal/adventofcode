@@ -16,13 +16,13 @@ info["password_start"] += 100000000000000
 # The index of the final character in the password is password_start + password_length - 1
 password_end = info["password_start"] + info["password_length"] - 1
 
-seed = bytearray(ord(i) for i in info["seed"])
+seed = info["seed"]
 n = 1
 
 # Extend the seed until it can accommodate the password
 with Status("This is going to take a while...") as status:
     while len(seed) < password_end + 1:
-        seed.extend(seed[n - 1 : n - 1 + n][::-1])
+        seed += seed[n - 1 : n - 1 + n][::-1]
         n += 1
         status.update(f"{password_end - len(seed)} characters to go...")
 
