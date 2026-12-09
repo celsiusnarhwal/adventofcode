@@ -6,6 +6,7 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "algorithms>=1.0.1",
     "llist>=0.7.1",
     "networkx>=3.7",
     "numpy>=2.3.5",
