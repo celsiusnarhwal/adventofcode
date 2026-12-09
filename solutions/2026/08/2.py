@@ -63,9 +63,7 @@ for position in password_positions:
         # Get the step that added the position
         position_step = steps_for_length(position)
 
-        # Every step N copies the characters from 1-indexed position N to position 2N - 1 and appends them reversed.
-        # If a particular character is located at the 0-indexed offset k in the block appended by step N,
-        # that character was copied from 1-indexed position 2N - 1 - k.
+        # Get the position the character at the current position was copied from
         position = (
             (2 * position_step) - 1 - positions_in_step(position_step).index(position)
         )
