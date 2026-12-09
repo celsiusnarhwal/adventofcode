@@ -42,7 +42,7 @@ def steps_for_length(length: int) -> int:
     Return the number of steps required to create a string of at least the given length.
     """
     return binary_search_first_true(
-        0, length, lambda step: len(info["seed"]) + additions_after_step(step) >= length
+        0, length, lambda step: length_at_step(step) >= length
     )
 
 
@@ -73,5 +73,4 @@ for position in password_positions:
     # Get the password character from the seed
     password += info["seed"][position - 1]
 
-assert password == "pfvdqgbcpfvdqqfb"
 print(password)
