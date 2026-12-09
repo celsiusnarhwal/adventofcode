@@ -27,17 +27,17 @@ def positions_in_step(step: int) -> list[int]:
     Return the list of 1-indexed positions added by the given step.
     """
     step -= 1
-    return list(range(get_length_at_step(step) + 1, get_length_at_step(step + 1) + 1))
+    return list(range(length_at_step(step) + 1, length_at_step(step + 1) + 1))
 
 
-def get_length_at_step(step: int) -> int:
+def length_at_step(step: int) -> int:
     """
     Return the length of the string at the given step.
     """
     return len(info["seed"]) + additions_after_step(step)
 
 
-def get_steps_for_length(length: int) -> int:
+def steps_for_length(length: int) -> int:
     """
     Return the number of steps required to create a string of at least the given length.
     """
@@ -53,7 +53,7 @@ password_positions = list(
     range(info["password_start"], info["password_start"] + info["password_length"])
 )
 
-total_steps = get_steps_for_length(password_positions[-1])
+total_steps = steps_for_length(password_positions[-1])
 password = ""
 
 # For every 1-indexed position...
@@ -61,7 +61,7 @@ for position in password_positions:
     # While the position is outside the seed...
     while position > len(info["seed"]):
         # Get the step that added the position
-        position_step = get_steps_for_length(position)
+        position_step = steps_for_length(position)
 
         # Every step N copies the characters from 1-indexed position N to position 2N - 1 and appends them reversed.
         # If a particular character is located at the 0-indexed offset k in the block appended by step N,
