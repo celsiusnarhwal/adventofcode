@@ -1,4 +1,5 @@
 # https://adventofcode.com/2026/day/9
+# note: wip
 
 import copy
 import itertools
@@ -6,9 +7,6 @@ from enum import Enum, StrEnum
 from pathlib import Path
 
 import networkx as nx
-import rich
-from rich.progress import track
-from rich.status import Status
 
 input_file = Path(__file__).parent / "input.txt"
 
@@ -97,7 +95,7 @@ def can_connect(a: tuple[int, int], b: tuple[int, int], g: nx.Graph) -> bool:
     if not (g.has_node(a) and g.has_node(b)):
         return False
 
-    if any(g.nodes[n]["trace"] == Trace.OBSTRUCTION for n in [a, b]) or graph.has_edge(
+    if any(g.nodes[n]["trace"] == Trace.OBSTRUCTION for n in [a, b]) or g.has_edge(
         a, b
     ):
         return False
@@ -113,22 +111,25 @@ def can_connect(a: tuple[int, int], b: tuple[int, int], g: nx.Graph) -> bool:
         else:
             return all(
                 graph_copy.degree[n] == 2
-                for n in graph.nodes
-                if graph.nodes[n]["trace"] != Trace.OBSTRUCTION
+                for n in g.nodes
+                if g.nodes[n]["trace"] != Trace.OBSTRUCTION
             )
 
 
-graph = nx.Graph()
+def build_graph():
+    graph = nx.Graph()
 
-for y_index, row in enumerate(input_file.read_text().splitlines()):
-    for x_index, current_trace in enumerate(row):
-        node = (x_index, y_index)
-        graph.add_node(node, trace=Trace(current_trace))
+    for y_index, row in enumerate(input_file.read_text().splitlines()):
+        for x_index, current_trace in enumerate(row):
+            node = (x_index, y_index)
+            graph.add_node(node, trace=Trace(current_trace))
 
-graph_state = copy.deepcopy(graph)
+    return graph
 
 
-with Status("Building initial graph...") as status:
+def partial_resolve(graph: nx.Graph):
+    graph_state = copy.deepcopy(graph)
+
     while True:
         for node in graph:
             current_trace = graph.nodes[node]["trace"]
@@ -202,55 +203,49 @@ with Status("Building initial graph...") as status:
 
         graph_state = copy.deepcopy(graph)
 
-rich.print("[green]✓[/] Initial graph built")
 
-cycle_attempts = 1
+def full_resolve(graph: nx.Graph, guess: tuple[int, int] = None):
+    graph_copy = copy.deepcopy(graph)
 
-while True:
-    for n1 in track(
-        graph.nodes, description=f"Attempting to create cycle (#{cycle_attempts})..."
-    ):
-        full_cycle_connections = {}
+    for node in graph.nodes:
+        possible_connections = []
 
-        for n2 in get_adjacent_nodes(n1).values():
-            if can_connect(n1, n2, graph):
-                full_cycle_connections.setdefault(n1, []).append(n2)
+        for neighbor in get_adjacent_nodes(node):
+            if can_connect(node, neighbor, graph):
+                possible_connections.append(neighbor)
 
-        for node, connections in full_cycle_connections.copy().items():
-            if len(connections) == 1:
-                graph.add_edge(node, connections[0])
-                full_cycle_connections.pop(node)
 
-    try:
-        nx.find_cycle(graph)
-    except nx.NetworkXNoCycle:
-        cycle_attempts += 1
-        continue
-    else:
-        break
+def calculate_microseconds(graph: nx.Graph) -> int:
+    print_time = 0
 
-print_time = 0
+    for node in graph.nodes:
+        adjacent_nodes = get_adjacent_nodes(node)
 
-for node in track(graph.nodes, description="Calculating microseconds..."):
-    adjacent_nodes = get_adjacent_nodes(node)
+        adjacencies = {k: graph.has_edge(node, v) for k, v in adjacent_nodes.items()}
 
-    adjacencies = {k: graph.has_edge(node, v) for k, v in adjacent_nodes.items()}
+        if adjacencies["above"] and adjacencies["below"]:
+            trace = Trace.VERTICAL
+        elif adjacencies["left"] and adjacencies["right"]:
+            trace = Trace.HORIZONTAL
+        elif adjacencies["above"] and adjacencies["left"]:
+            trace = Trace.ABOVE_AND_LEFT
+        elif adjacencies["above"] and adjacencies["right"]:
+            trace = Trace.ABOVE_AND_RIGHT
+        elif adjacencies["below"] and adjacencies["left"]:
+            trace = Trace.BELOW_AND_LEFT
+        elif adjacencies["below"] and adjacencies["right"]:
+            trace = Trace.BELOW_AND_RIGHT
+        else:
+            trace = Trace.OBSTRUCTION
 
-    if adjacencies["above"] and adjacencies["below"]:
-        trace = Trace.VERTICAL
-    elif adjacencies["left"] and adjacencies["right"]:
-        trace = Trace.HORIZONTAL
-    elif adjacencies["above"] and adjacencies["left"]:
-        trace = Trace.ABOVE_AND_LEFT
-    elif adjacencies["above"] and adjacencies["right"]:
-        trace = Trace.ABOVE_AND_RIGHT
-    elif adjacencies["below"] and adjacencies["left"]:
-        trace = Trace.BELOW_AND_LEFT
-    elif adjacencies["below"] and adjacencies["right"]:
-        trace = Trace.BELOW_AND_RIGHT
-    else:
-        trace = Trace.OBSTRUCTION
+        print_time += trace.print_time * (1 + (node[0] * 1000) + node[1])
 
-    print_time += trace.print_time * (1 + (node[0] * 1000) + node[1])
+    return print_time
 
-print(print_time)
+
+g = build_graph()
+
+partial_resolve(g)
+full_resolve(g)
+
+print(calculate_microseconds(g))
