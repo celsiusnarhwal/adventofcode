@@ -1,5 +1,4 @@
 # https://adventofcode.com/2026/day/9
-# note: wip
 
 import copy
 import itertools
@@ -100,20 +99,24 @@ def can_connect(a: tuple[int, int], b: tuple[int, int], g: nx.Graph) -> bool:
     ):
         return False
 
-    graph_copy = copy.deepcopy(g)
-    graph_copy.add_edge(a, b)
+    g.add_edge(a, b)
 
-    if graph_copy.degree[a] < 3 and graph_copy.degree[b] < 3:
+    if g.degree[a] < 3 and g.degree[b] < 3:
         try:
-            nx.find_cycle(graph_copy)
+            nx.find_cycle(g)
         except nx.NetworkXNoCycle:
-            return True
+            result = True
         else:
-            return all(
-                graph_copy.degree[n] == 2
+            result = all(
+                g.degree[n] == 2
                 for n in g.nodes
                 if g.nodes[n]["trace"] != Trace.OBSTRUCTION
             )
+    else:
+        result = False
+
+    g.remove_edge(a, b)
+    return result
 
 
 def build_graph():
@@ -204,15 +207,30 @@ def partial_resolve(graph: nx.Graph):
         graph_state = copy.deepcopy(graph)
 
 
-def full_resolve(graph: nx.Graph, guess: tuple[int, int] = None):
-    graph_copy = copy.deepcopy(graph)
+def full_resolve(
+    graph: nx.Graph,
+):
+    while True:
+        for node in graph.nodes:
+            possible_connections = []
 
-    for node in graph.nodes:
-        possible_connections = []
+            for neighbor in get_adjacent_nodes(node).values():
+                if can_connect(node, neighbor, graph):
+                    possible_connections.append(neighbor)
 
-        for neighbor in get_adjacent_nodes(node):
-            if can_connect(node, neighbor, graph):
-                possible_connections.append(neighbor)
+            if (
+                possible_connections
+                and len(possible_connections) == 2 - graph.degree[node]
+            ):
+                for c in possible_connections:
+                    graph.add_edge(node, c)
+
+        try:
+            nx.find_cycle(graph)
+        except nx.NetworkXNoCycle:
+            continue
+        else:
+            break
 
 
 def calculate_microseconds(graph: nx.Graph) -> int:
