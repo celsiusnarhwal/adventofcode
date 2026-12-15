@@ -17,7 +17,7 @@ known_locations = {}
 
 def backtrack_from(loc: str) -> None:
     """
-    Update ``coordinates`` with the coordinates of the given location and its dependencies.
+    Update ``known_location`` with the coordinates of the given location and its dependencies.
     """
     for inst in manual[loc]:
         # Locations that must be known before this one
