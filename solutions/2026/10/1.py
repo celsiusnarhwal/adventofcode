@@ -29,7 +29,7 @@ for region in regions:
         for x, entity in enumerate(row):
             node = (x, y)
 
-            graph.add_node(node, entity=Entity(entity))
+            graph.add_node(node, entity=entity)
 
             if entity == Entity.ROBOT:
                 robots.append(node)
