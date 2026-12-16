@@ -1,6 +1,5 @@
 # https://adventofcode.com/2026/day/10
 
-import itertools
 import math
 from enum import StrEnum
 from pathlib import Path
