@@ -136,6 +136,7 @@ def partial_resolve(graph: nx.Graph):
     while True:
         for node in graph:
             current_trace = graph.nodes[node]["trace"]
+
             if current_trace != Trace.DAMAGED:
                 continue
 
