@@ -46,23 +46,8 @@ for region in regions:
                     ):
                         graph.add_edge(node, neighbor)
 
-    shortest_path_sums = []
+    lengths = nx.multi_source_dijkstra_path_length(graph, robots)
 
-    for _ in range(len(robots)):
-        try:
-            shortest_path_sums.append(
-                sum(
-                    [
-                        nx.shortest_path_length(graph, r, s)
-                        for r, s in zip(robots, shelters)
-                    ]
-                )
-            )
-        except nx.NetworkXNoPath:
-            pass
-
-        robots.insert(0, robots.pop())
-
-    instruction_counts.append(min(shortest_path_sums))
+    instruction_counts.append(sum([lengths[shelter] for shelter in shelters]))
 
 print(math.prod(instruction_counts))
