@@ -137,10 +137,6 @@ def partial_resolve(graph: nx.Graph):
         for node in graph:
             current_trace = graph.nodes[node]["trace"]
             if current_trace != Trace.DAMAGED:
-                if current_trace != Trace.OBSTRUCTION:
-                    match current_trace:
-                        case _:
-                            ...
                 continue
 
             adjacent_nodes = get_adjacent_nodes(node)
