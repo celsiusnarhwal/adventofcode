@@ -4,9 +4,9 @@ import heapq
 import math
 from enum import StrEnum
 from pathlib import Path
+from typing import NamedTuple
 
 import networkx as nx
-from pydantic import BaseModel
 
 input_file = Path(__file__).parent / "input.txt"
 
@@ -18,25 +18,10 @@ class Entity(StrEnum):
     SHELTER = "S"
 
 
-class ScoredNode(BaseModel):
+class ScoredNode(NamedTuple):
     score: float
     node: tuple[tuple[int, int], ...]
     instructions: int
-
-    def __eq__(self, value: object, /) -> bool:
-        return self.score == value.score
-
-    def __gt__(self, other):
-        return self.score > other.score
-
-    def __lt__(self, other):
-        return self.score < other.score
-
-    def __ge__(self, other):
-        return self.score >= other.score
-
-    def __le__(self, other):
-        return self.score <= other.score
 
 
 def get_adjacent_nodes(n: tuple[int, int]) -> dict[str, tuple[int, int]]:
