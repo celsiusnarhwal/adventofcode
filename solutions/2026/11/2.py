@@ -1,39 +1,75 @@
 # https://adventofcode.com/2026/day/11
-# note: wip
+
 
 import re
 from pathlib import Path
 
 import sympy as sp
+from rich.status import Status
 
-input_file = Path(__file__).parent / "example.input.txt"
+input_file = Path(__file__).parent / "input.txt"
+
+
+def get_values(vs, eq, cond) -> list[tuple[int, int]]:
+    new_values = []
+
+    for v in vs:
+        solved_v = sorted(tuple(eq.subs(x, i) for i in v))
+
+        if cond:
+            limit = int(re.findall(r"-?\d+", cond)[0])
+
+            if ">" in cond:
+                potential_pair_a = (max(solved_v[0], limit + 1), solved_v[1])
+                potential_pair_b = (v[0], min(v[1], limit))
+            else:
+                potential_pair_a = (solved_v[0], min(solved_v[1], limit - 1))
+                potential_pair_b = (max(v[0], limit), v[1])
+
+            for pp in [potential_pair_a, potential_pair_b]:
+                if pp[0] <= pp[1]:
+                    new_values.append(pp)
+
+        else:
+            new_values.append(tuple(solved_v))
+
+    merged = []
+    new_values.sort()
+
+    for v in new_values:
+        if merged and v[0] <= merged[-1][1] + 1:
+            merged[-1] = (merged[-1][0], max(v[1], merged[-1][1]))
+        else:
+            merged.append(v)
+
+    return merged
+
+
 instructions = input_file.read_text().splitlines()
 
-acc = sp.symbols("acc")
-functions = []
 
-for instruction in instructions:
-    instruction = re.sub("^acc = ", "", instruction)
+acc, x = sp.symbols("acc x")
+equations = []
+
+for index, instruction in enumerate(instructions[::-1]):
+    instruction = re.sub(r"^acc = ", "", instruction)
 
     if "if" in instruction:
         operation, condition = instruction.split(" if ")
     else:
         operation = instruction
-        condition = "True"
+        condition = None
 
-    functions.append(sp.Piecewise((eval(operation), eval(condition)), (0, True)))
-    print(functions[-1])
+    equation = sp.solve(sp.Eq(x, eval(operation)), acc)[0]
 
-previous_solution = sp.solve(sp.Eq(functions[-1], 2026))
+    equations.append((equation, condition))
 
-for f in functions[::-1][1:]:
-    eqs = []
+values = [(2026, 2026)]
 
-    for val in previous_solution:
-        eqs.append(sp.Eq(f, val))
+with Status(f"Processing instruction 1/{len(equations)}") as status:
+    for index, equation in enumerate(equations):
+        status.update(f"Processing instruction {index + 1}/{len(equations)}...")
 
-    print(previous_solution)
-    previous_solution = sp.solve(sp.And(*eqs))
+        values = get_values(values, *equation)
 
-
-print(previous_solution)
+print(sum([v[1] - v[0] + 1 for v in values]))
